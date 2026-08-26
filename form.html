@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -135,11 +136,19 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="card">
     <h1>Cadastro</h1>
@@ -149,65 +158,36 @@
 
       <div class="form-group">
         <label for="nome">Nome <span style="color:#f87171">*</span></label>
-        <input
-          type="text"
-          id="nome"
-          name="nome"
-          placeholder="Digite seu nome completo"
-          maxlength="100"
-        />
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" maxlength="100" />
         <span class="error-msg" id="erro-nome">Campo obrigatório.</span>
         <span class="error-msg" id="erro-nomeNumero">O nome não pode conter números ou caracteres especiais.</span>
       </div>
 
       <div class="form-group">
         <label for="dataNascimento">Data de Nascimento <span style="color:#f87171">*</span></label>
-        <input
-          type="date"
-          id="dataNascimento"
-          name="dataNascimento"
-        />
+        <input type="date" id="dataNascimento" name="dataNascimento" />
         <span class="error-msg" id="erro-dataNascimento">Campo obrigatório.</span>
-        <span class="error-msg" id="erro-dataFutura">A data não pode ser futura.</span>
-        <span class="error-msg" id="erro-dataAntiga">A data não pode ser anterior a 01/01/1896.</span>
+        <span class="error-msg" id="erro-dataFutura">Data Inválida, digite uma data válida para continuar</span>
+        <span class="error-msg" id="erro-dataAntiga">Data Inválida, digite uma data válida para continuar</span>
       </div>
 
       <div class="form-group">
         <label for="celular">Celular <span style="color:#f87171">*</span></label>
-        <input
-          type="tel"
-          id="celular"
-          name="celular"
-          placeholder="(00) 00000-0000"
-          maxlength="15"
-        />
+        <input type="tel" id="celular" name="celular" placeholder="(00) 00000-0000" maxlength="15" />
         <span class="error-msg" id="erro-celular">Campo obrigatório.</span>
-        <span class="error-msg" id="erro-celularZeros">Número inválido: não pode conter apenas zeros.</span>
+        <span class="error-msg" id="erro-celularZeros">Número inválido, digite um número válido para continuar</span>
       </div>
 
       <div class="form-group">
         <label for="endereco">Endereço</label>
-        <input
-          type="text"
-          id="endereco"
-          name="endereco"
-          placeholder="Rua, número, bairro, cidade"
-          maxlength="100"
-          required
-        />
+        <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade" maxlength="100"
+          required />
       </div>
 
       <div class="form-group">
         <label for="cpf">CPF</label>
-        <input
-          type="text"
-          id="cpf"
-          name="cpf"
-          placeholder="000.000.000-00"
-          maxlength="14"
-          required
-        />
-        <span class="error-msg" id="erro-cpfZeros">CPF inválido: não pode conter apenas zeros.</span>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" required />
+        <span class="error-msg" id="erro-cpfZeros">CPF inválido, digite um CPF válido para continuar</span>
       </div>
 
       <button type="submit">Enviar</button>
@@ -226,7 +206,7 @@
     nomeInput.addEventListener('input', function () {
       // Remove qualquer caracter inválido colado pelo usuário
       const cursor = this.selectionStart;
-      const limpo  = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '');
+      const limpo = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, '');
       if (limpo !== this.value) {
         this.value = limpo;
         this.setSelectionRange(cursor - 1, cursor - 1);
@@ -237,9 +217,9 @@
     document.getElementById('celular').addEventListener('input', function () {
       let v = this.value.replace(/\D/g, '').slice(0, 11);
       if (v.length > 6) {
-        v = `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
       } else if (v.length > 2) {
-        v = `(${v.slice(0,2)}) ${v.slice(2)}`;
+        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
       } else if (v.length > 0) {
         v = `(${v}`;
       }
@@ -250,18 +230,18 @@
     document.getElementById('cpf').addEventListener('input', function () {
       let v = this.value.replace(/\D/g, '').slice(0, 11);
       if (v.length > 9) {
-        v = `${v.slice(0,3)}.${v.slice(3,6)}.${v.slice(6,9)}-${v.slice(9)}`;
+        v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6, 9)}-${v.slice(9)}`;
       } else if (v.length > 6) {
-        v = `${v.slice(0,3)}.${v.slice(3,6)}.${v.slice(6)}`;
+        v = `${v.slice(0, 3)}.${v.slice(3, 6)}.${v.slice(6)}`;
       } else if (v.length > 3) {
-        v = `${v.slice(0,3)}.${v.slice(3)}`;
+        v = `${v.slice(0, 3)}.${v.slice(3)}`;
       }
       this.value = v;
     });
 
     // Define os limites do campo de data
-    const hoje     = new Date().toISOString().split('T')[0];
-    const dataMin  = '1896-01-01';
+    const hoje = new Date().toISOString().split('T')[0];
+    const dataMin = '1896-01-01';
     const campoData = document.getElementById('dataNascimento');
     campoData.setAttribute('max', hoje);
     campoData.setAttribute('min', dataMin);
@@ -269,7 +249,7 @@
     // Validação dos campos obrigatórios
     function validarCampo(id, erroId) {
       const campo = document.getElementById(id);
-      const erro  = document.getElementById(erroId);
+      const erro = document.getElementById(erroId);
       const vazio = campo.value.trim() === '';
 
       // Validação extra: nome com números
@@ -291,8 +271,8 @@
         const erroFutura = document.getElementById('erro-dataFutura');
         const erroAntiga = document.getElementById('erro-dataAntiga');
         const dataDigitada = new Date(campo.value + 'T00:00:00');
-        const dataHoje     = new Date(hoje    + 'T00:00:00');
-        const dataLimite   = new Date(dataMin + 'T00:00:00');
+        const dataHoje = new Date(hoje + 'T00:00:00');
+        const dataLimite = new Date(dataMin + 'T00:00:00');
 
         // Limpa os dois erros de data antes de checar
         erroFutura.classList.remove('visible');
@@ -332,8 +312,8 @@
 
       // Validação extra: CPF com apenas zeros
       if (id === 'cpf') {
-        const erroZerosCpf  = document.getElementById('erro-cpfZeros');
-        const digitosCpf    = campo.value.replace(/\D/g, '');
+        const erroZerosCpf = document.getElementById('erro-cpfZeros');
+        const digitosCpf = campo.value.replace(/\D/g, '');
         if (digitosCpf.length > 0 && /^0+$/.test(digitosCpf)) {
           campo.classList.add('invalid');
           campo.classList.remove('valid');
@@ -382,9 +362,9 @@
     document.getElementById('cadastroForm').addEventListener('submit', function (e) {
       e.preventDefault();
 
-      const nomeOk   = validarCampo('nome',           'erro-nome');
-      const dataOk   = validarCampo('dataNascimento', 'erro-dataNascimento');
-      const celularOk = validarCampo('celular',       'erro-celular');
+      const nomeOk = validarCampo('nome', 'erro-nome');
+      const dataOk = validarCampo('dataNascimento', 'erro-dataNascimento');
+      const celularOk = validarCampo('celular', 'erro-celular');
 
       if (nomeOk && dataOk && celularOk) {
         alert('Formulário enviado com sucesso!');
@@ -392,4 +372,5 @@
     });
   </script>
 </body>
+
 </html>
